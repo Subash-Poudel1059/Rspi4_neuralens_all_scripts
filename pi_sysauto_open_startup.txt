@@ -1,0 +1,21 @@
+sudo nano /etc/systemd/system/mastercontroller.service
+
+
+[Unit]
+Description=Master Controller Script
+After=network.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/Python-3.9.18/yoloo
+ExecStart=/home/pi/Python-3.9.18/yoloo/controller_env/bin/python /home/pi/Python-3.9.18/yoloo/master_controller.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+
+
+
+sudo systemctl daemon-reload
+sudo systemctl enable mastercontroller.service
+sudo systemctl start mastercontroller.service
